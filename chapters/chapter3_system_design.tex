@@ -1,0 +1,1058 @@
+\chapter{SYSTEM DESIGN}
+
+\section{Design Approach}
+The system design follows a modular, scalable, and maintainable architecture based on industry best practices.
+
+\subsection{Architectural Style}
+
+\subsubsection{Three-Tier Architecture}
+The application is structured into three logical layers:
+
+\begin{itemize}
+    \item \textbf{Presentation Layer (Frontend)}
+    \begin{itemize}
+        \item Technology: React.js with Material-UI
+        \item Responsibility: User interface, user interactions, client-side validation
+        \item Communication: REST API calls to backend
+    \end{itemize}
+    
+    \item \textbf{Application Layer (Backend)}
+    \begin{itemize}
+        \item Technology: FastAPI (Python)
+        \item Responsibility: Business logic, API endpoints, authentication, AI integration
+        \item Communication: Receives HTTP requests, queries database, calls external APIs
+    \end{itemize}
+    
+    \item \textbf{Data Layer (Database)}
+    \begin{itemize}
+        \item Technology: MongoDB
+        \item Responsibility: Data persistence, storage, retrieval
+        \item Communication: Accessed via PyMongo driver
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Clear separation of concerns
+    \item Independent development and testing of each layer
+    \item Easy to scale individual components
+    \item Technology flexibility (can replace one layer without affecting others)
+\end{itemize}
+
+\subsection{Design Principles}
+
+\subsubsection{Modularity}
+\begin{itemize}
+    \item System divided into independent, reusable modules
+    \item Each module has a single, well-defined responsibility
+    \item Example: Authentication module, Interview module, Analytics module
+\end{itemize}
+
+\subsubsection{Scalability}
+\begin{itemize}
+    \item Horizontal scaling through cloud infrastructure
+    \item Stateless API design for load balancing
+    \item Database indexing for query optimization
+\end{itemize}
+
+\subsubsection{Security-First}
+\begin{itemize}
+    \item Authentication and authorization at every layer
+    \item Data encryption in transit and at rest
+    \item Input validation and sanitization
+    \item User data isolation
+\end{itemize}
+
+\subsubsection{Maintainability}
+\begin{itemize}
+    \item Clean, well-documented code
+    \item Consistent naming conventions
+    \item Modular structure for easy updates
+    \item Version control with Git
+\end{itemize}
+
+\subsubsection{User-Centric Design}
+\begin{itemize}
+    \item Intuitive user interface
+    \item Responsive design for all devices
+    \item Fast response times
+    \item Clear feedback and error messages
+\end{itemize}
+
+\subsection{Technology Stack Rationale}
+
+\subsubsection{Frontend: React.js}
+\begin{itemize}
+    \item Component-based architecture for reusability
+    \item Virtual DOM for fast rendering
+    \item Large ecosystem and community support
+    \item Excellent for single-page applications
+\end{itemize}
+
+\subsubsection{Backend: FastAPI (Python)}
+\begin{itemize}
+    \item High-performance async framework
+    \item Easy integration with AI/ML libraries
+    \item Automatic API documentation (Swagger UI)
+    \item Type hints and validation
+    \item Modern Python features (async/await)
+\end{itemize}
+
+\subsubsection{Database: MongoDB}
+\begin{itemize}
+    \item Flexible schema for evolving requirements
+    \item Excellent for document-based data (interviews, results)
+    \item Scalable and high-performance
+    \item JSON-like documents match JavaScript objects
+\end{itemize}
+
+\subsubsection{AI Services: Google Speech-to-Text, OpenAI API}
+\begin{itemize}
+    \item Production-grade accuracy
+    \item Well-documented APIs
+    \item Reliable and scalable
+    \item Cost-effective
+\end{itemize}
+
+\section{Detail Design}
+
+\subsection{System Architecture}
+
+\subsubsection{High-Level Architecture}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw, thick, minimum width=10cm, minimum height=1.2cm, align=center},
+    component/.style={rectangle, draw, thick, minimum width=9cm, minimum height=2.5cm, align=left},
+    arrow/.style={->, thick}
+]
+
+% Client Browser
+\node[box] (browser) {\textbf{CLIENT BROWSER}};
+\node[component, below=0.3cm of browser] (frontend) {
+    \textbf{React.js Frontend Application}\\
+    \small - User Interface Components\\
+    \small - State Management (React Hooks)\\
+    \small - API Client (Axios)
+};
+
+% Arrow
+\node[below=0.8cm of frontend] (api) {\textbf{HTTPS/REST API}};
+\draw[arrow] (frontend) -- (api);
+
+% FastAPI Backend
+\node[box, below=0.8cm of api] (backend) {\textbf{FASTAPI BACKEND SERVER}};
+
+\node[component, below=0.3cm of backend] (routes) {
+    \textbf{API Layer (Routes)}\\
+    \small - /api/auth/* - Authentication endpoints\\
+    \small - /api/interview/* - Interview management\\
+    \small - /api/analytics/* - Analytics endpoints
+};
+
+\node[component, below=0.3cm of routes] (business) {
+    \textbf{Business Logic Layer}\\
+    \small - Authentication \& Authorization\\
+    \small - Interview Session Management\\
+    \small - AI Evaluation Engine
+};
+
+\node[component, below=0.3cm of business] (external) {
+    \textbf{External Service Integration}\\
+    \small - Speech-to-Text API\\
+    \small - NLP/AI Evaluation API\\
+    \small - Email Service (Brevo)
+};
+
+% Arrow to Database
+\node[below=0.8cm of external] (driver) {\textbf{MongoDB Driver}};
+\draw[arrow] (external) -- (driver);
+
+% MongoDB
+\node[box, below=0.8cm of driver] (mongodb) {\textbf{MONGODB DATABASE}};
+\node[component, below=0.3cm of mongodb] (collections) {
+    \textbf{Collections:}\\
+    \small - users (user accounts and profiles)\\
+    \small - interviews (interview sessions and results)\\
+    \small - questions (question bank)\\
+    \small - password\_resets (reset tokens)
+};
+
+\end{tikzpicture}
+\caption{High-Level System Architecture}
+\label{fig:system_architecture}
+\end{figure}
+
+\subsection{Component Design}
+
+\subsubsection{Frontend Components}
+
+\textbf{Authentication Components:}
+\begin{itemize}
+    \item Login.js - User login form
+    \item Register.js - User registration form
+    \item ResetPassword.js - Password reset functionality
+    \item GoogleSignIn.js - OAuth integration
+\end{itemize}
+
+\textbf{Dashboard Components:}
+\begin{itemize}
+    \item Dashboard.js - Main user dashboard
+    \item InterviewCard.js - Display interview history
+    \item AnalyticsChart.js - Performance visualizations
+\end{itemize}
+
+\textbf{Interview Components:}
+\begin{itemize}
+    \item InterviewSetup.js - Configure interview parameters
+    \item InterviewSession.js - Conduct interview
+    \item QuestionDisplay.js - Show current question
+    \item SpeechRecorder.js - Capture audio input
+    \item TranscriptionDisplay.js - Show real-time transcription
+\end{itemize}
+
+\textbf{Results Components:}
+\begin{itemize}
+    \item ResultsPage.js - Display interview results
+    \item FeedbackCard.js - Show AI feedback
+    \item ScoreDisplay.js - Visualize scores
+\end{itemize}
+
+\textbf{Admin Components:}
+\begin{itemize}
+    \item QuestionManager.js - Manage question bank
+    \item AddQuestion.js - Add new questions
+    \item EditQuestion.js - Modify questions
+\end{itemize}
+
+\subsubsection{Backend Modules}
+
+\textbf{Authentication Module (auth\_utils.py):}
+\begin{itemize}
+    \item User registration and login
+    \item Password hashing and verification
+    \item JWT token generation and validation
+    \item OAuth integration
+\end{itemize}
+
+\textbf{Interview Module (interview\_service.py):}
+\begin{itemize}
+    \item Create interview sessions
+    \item Manage interview state
+    \item Store interview results
+\end{itemize}
+
+\textbf{AI Evaluation Module (ai\_evaluator.py):}
+\begin{itemize}
+    \item Speech-to-text integration
+    \item NLP-based answer evaluation
+    \item Scoring algorithm
+    \item Feedback generation
+\end{itemize}
+
+\textbf{Analytics Module (analytics\_service.py):}
+\begin{itemize}
+    \item Calculate performance metrics
+    \item Generate trend analysis
+    \item Aggregate historical data
+\end{itemize}
+
+\textbf{Email Module (email\_service.py):}
+\begin{itemize}
+    \item Send verification emails
+    \item Password reset emails
+    \item Notification emails
+\end{itemize}
+
+\subsection{API Design}
+
+\subsubsection{RESTful API Endpoints}
+
+\textbf{Authentication APIs:}
+\begin{verbatim}
+POST   /api/auth/register          - Register new user
+POST   /api/auth/login             - User login
+POST   /api/auth/google            - Google OAuth login
+POST   /api/auth/forgot-password   - Request password reset
+POST   /api/auth/reset-password    - Reset password with token
+GET    /api/auth/verify-token      - Verify JWT token
+\end{verbatim}
+
+\textbf{User APIs:}
+\begin{verbatim}
+GET    /api/users/profile          - Get user profile
+PUT    /api/users/profile          - Update user profile
+GET    /api/users/stats            - Get user statistics
+\end{verbatim}
+
+\textbf{Interview APIs:}
+\begin{verbatim}
+POST   /api/interviews/create      - Create new interview session
+GET    /api/interviews/:id         - Get interview details
+POST   /api/interviews/:id/answer  - Submit answer for evaluation
+PUT    /api/interviews/:id/complete - Mark interview as complete
+GET    /api/interviews/history     - Get user's interview history
+DELETE /api/interviews/:id         - Delete interview record
+\end{verbatim}
+
+\textbf{Question APIs:}
+\begin{verbatim}
+GET    /api/questions              - Get questions (with filters)
+POST   /api/questions              - Add new question (admin)
+PUT    /api/questions/:id          - Update question (admin)
+DELETE /api/questions/:id          - Delete question (admin)
+GET    /api/questions/random       - Get random questions
+\end{verbatim}
+
+\textbf{Analytics APIs:}
+\begin{verbatim}
+GET    /api/analytics/dashboard    - Get dashboard analytics
+GET    /api/analytics/trends       - Get performance trends
+GET    /api/analytics/comparison   - Compare with benchmarks
+\end{verbatim}
+
+\textbf{AI Processing APIs:}
+\begin{verbatim}
+POST   /api/ai/transcribe          - Convert speech to text
+POST   /api/ai/evaluate            - Evaluate answer quality
+\end{verbatim}
+
+\section{System Design Using Structured Tools}
+
+\subsection{Data Flow Diagram (DFD)}
+
+\subsubsection{Level 0 DFD (Context Diagram)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2cm,
+    actor/.style={circle, draw, thick, minimum size=1.5cm, align=center},
+    system/.style={rectangle, draw, thick, minimum width=6cm, minimum height=2cm, align=center},
+    arrow/.style={->, thick}
+]
+
+% User
+\node[actor] (user) {User};
+
+% System
+\node[system, below=3cm of user] (system) {
+    \textbf{AI-Powered Mock}\\
+    \textbf{Interview Platform}
+};
+
+% Arrows from user to system
+\draw[arrow] (user.west) -- ++(-2,0) |- node[left, pos=0.25] {Login/Register} (system.west);
+\draw[arrow] (user.south) -- node[right] {Start Interview} (system.north);
+\draw[arrow] (user.east) -- ++(2,0) |- node[right, pos=0.25] {View Analytics} (system.east);
+
+% Arrows from system
+\draw[arrow] (system.south) -- ++(0,-1) node[below] {User Data Stored};
+\draw[arrow] (system.south) -- ++(-2,-1) node[below, align=center] {Interview Data\\Evaluated};
+\draw[arrow] (system.south) -- ++(2,-1) node[below, align=center] {Performance\\Reports};
+
+\end{tikzpicture}
+\caption{Level 0 DFD - Context Diagram}
+\label{fig:dfd_level0}
+\end{figure}
+
+\subsubsection{Level 1 DFD (Main Processes)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    process/.style={circle, draw, thick, minimum size=2cm, align=center, font=\small},
+    datastore/.style={rectangle, draw, thick, minimum width=2cm, minimum height=0.8cm, align=center},
+    external/.style={rectangle, draw, thick, minimum width=2cm, minimum height=0.8cm, align=center},
+    arrow/.style={->, thick}
+]
+
+% User
+\node[external] (user) {User};
+
+% Process 1: Authenticate
+\node[process, below=2cm of user] (auth) {1.0\\Authenticate\\User};
+
+% User Database
+\node[datastore, right=3cm of auth] (userdb) {User\\Database};
+
+% Process 2: Create Interview
+\node[process, below=2cm of auth] (create) {2.0\\Create\\Interview};
+
+% Question Database
+\node[datastore, right=3cm of create] (questiondb) {Question\\Database};
+
+% Process 3: Capture Speech
+\node[process, below=2cm of create] (capture) {3.0\\Capture \&\\Transcribe};
+
+% Speech API
+\node[external, right=3cm of capture] (speechapi) {Speech\\API};
+
+% Process 4: Evaluate
+\node[process, below=2cm of capture] (evaluate) {4.0\\Evaluate\\Answer};
+
+% AI API
+\node[external, right=3cm of evaluate] (aiapi) {AI\\NLP API};
+
+% Process 5: Store Results
+\node[process, below=2cm of evaluate] (store) {5.0\\Store\\Results};
+
+% Interview Database
+\node[datastore, right=3cm of store] (interviewdb) {Interview\\Database};
+
+% Process 6: Analytics
+\node[process, below=2cm of store] (analytics) {6.0\\Generate\\Analytics};
+
+% Arrows
+\draw[arrow] (user) -- node[left] {Login} (auth);
+\draw[arrow] (auth) -- node[above] {User Info} (userdb);
+\draw[arrow] (userdb) -- node[below] {Auth Token} (auth);
+\draw[arrow] (auth) -- node[left] {Session} (create);
+\draw[arrow] (create) -- node[above] {Config} (questiondb);
+\draw[arrow] (questiondb) -- node[below] {Questions} (create);
+\draw[arrow] (create) -- node[left] {Audio} (capture);
+\draw[arrow] (capture) -- node[above] {Stream} (speechapi);
+\draw[arrow] (speechapi) -- node[below] {Text} (capture);
+\draw[arrow] (capture) -- node[left] {Answer} (evaluate);
+\draw[arrow] (evaluate) -- node[above] {Text} (aiapi);
+\draw[arrow] (aiapi) -- node[below] {Score} (evaluate);
+\draw[arrow] (evaluate) -- node[left] {Results} (store);
+\draw[arrow] (store) -- (interviewdb);
+\draw[arrow] (store) -- node[left] {Data} (analytics);
+\draw[arrow] (analytics) -- node[right] {Report} ++(0,-1.5);
+
+\end{tikzpicture}
+\caption{Level 1 DFD - Main Processes}
+\label{fig:dfd_level1}
+\end{figure}
+
+\subsection{Entity-Relationship Diagram (ERD)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=3cm,
+    entity/.style={rectangle, draw, thick, minimum width=6cm, minimum height=4cm, align=left},
+    arrow/.style={->, thick}
+]
+
+% Users Entity
+\node[entity] (users) {
+    \textbf{USERS}\\
+    \rule{5.5cm}{0.4pt}\\
+    \small \_id (PK): ObjectId\\
+    \small email: String (unique)\\
+    \small password: String (hashed)\\
+    \small name: String\\
+    \small googleId: String (optional)\\
+    \small role: String\\
+    \small careerGoals: String\\
+    \small targetRoles: Array[String]\\
+    \small createdAt: DateTime\\
+    \small updatedAt: DateTime
+};
+
+% Interviews Entity
+\node[entity, below=4cm of users] (interviews) {
+    \textbf{INTERVIEWS}\\
+    \rule{5.5cm}{0.4pt}\\
+    \small \_id (PK): ObjectId\\
+    \small userId (FK): ObjectId\\
+    \small createdBy (FK): ObjectId\\
+    \small jobRole: String\\
+    \small interviewType: String\\
+    \small difficulty: String\\
+    \small status: String\\
+    \small overallScore: Number\\
+    \small startTime: DateTime\\
+    \small endTime: DateTime\\
+    \small questions: Array[Object]\\
+    \small createdAt: DateTime
+};
+
+% Questions Entity
+\node[entity, right=4cm of interviews] (questions) {
+    \textbf{QUESTIONS}\\
+    \rule{5.5cm}{0.4pt}\\
+    \small \_id (PK): ObjectId\\
+    \small questionText: String\\
+    \small category: String\\
+    \small jobRole: String\\
+    \small interviewType: String\\
+    \small difficulty: String\\
+    \small idealAnswer: String\\
+    \small keywords: Array[String]\\
+    \small createdBy (FK): ObjectId\\
+    \small createdAt: DateTime\\
+    \small updatedAt: DateTime
+};
+
+% Password Resets Entity
+\node[entity, left=4cm of interviews] (resets) {
+    \textbf{PASSWORD\_RESETS}\\
+    \rule{5.5cm}{0.4pt}\\
+    \small \_id (PK): ObjectId\\
+    \small userId (FK): ObjectId\\
+    \small token: String (unique)\\
+    \small expiresAt: DateTime\\
+    \small used: Boolean\\
+    \small createdAt: DateTime
+};
+
+% Relationships
+\draw[arrow] (users.south) -- node[right] {1:N} (interviews.north);
+\draw[arrow] (interviews.east) -- node[above] {N:M} (questions.west);
+\draw[arrow] (users.south) -- ++(-3,0) |- node[left, pos=0.25] {1:N} (resets.north);
+
+\end{tikzpicture}
+\caption{Entity-Relationship Diagram}
+\label{fig:erd}
+\end{figure}
+
+\textbf{Relationships:}
+\begin{itemize}
+    \item One USER can have many INTERVIEWS (1:N)
+    \item One INTERVIEW uses many QUESTIONS (N:M)
+    \item One USER can have many PASSWORD\_RESETS (1:N)
+\end{itemize}
+
+\subsection{Use Case Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2cm,
+    actor/.style={stick figure, draw, thick, minimum size=1cm},
+    usecase/.style={ellipse, draw, thick, minimum width=3cm, minimum height=0.8cm, align=center, font=\small},
+    system/.style={rectangle, draw, thick, minimum width=8cm, minimum height=10cm},
+    arrow/.style={->, thick}
+]
+
+% System boundary
+\node[system] (system) at (0,0) {};
+\node[above] at (system.north) {\textbf{Mock Interview Platform}};
+
+% Actors
+\node[actor, left=3cm of system.west, yshift=2cm] (user) {};
+\node[below=0.3cm of user] {User};
+
+\node[actor, left=3cm of system.west, yshift=-4cm] (admin) {};
+\node[below=0.3cm of admin] {Admin};
+
+% User Use Cases
+\node[usecase] (register) at (-1, 3) {Register\\Account};
+\node[usecase] (login) at (-1, 2) {Login};
+\node[usecase] (reset) at (-1, 1) {Reset\\Password};
+
+\node[usecase] (create) at (-1, -0.5) {Create\\Interview};
+\node[usecase] (start) at (-1, -1.5) {Start\\Interview};
+\node[usecase] (answer) at (-1, -2.5) {Answer\\Questions};
+
+\node[usecase] (results) at (-1, -4) {View\\Results};
+\node[usecase] (analytics) at (-1, -5) {View\\Analytics};
+
+% Admin Use Cases
+\node[usecase] (manage) at (-1, -6.5) {Manage\\Questions};
+\node[usecase] (add) at (-1, -7.5) {Add\\Questions};
+
+% External Systems
+\node[actor, right=3cm of system.east, yshift=2cm] (speech) {};
+\node[below=0.3cm of speech] {Speech API};
+
+\node[actor, right=3cm of system.east, yshift=-2cm] (ai) {};
+\node[below=0.3cm of ai] {AI/NLP API};
+
+% Connections
+\draw[arrow] (user) -- (register);
+\draw[arrow] (user) -- (login);
+\draw[arrow] (user) -- (reset);
+\draw[arrow] (user) -- (create);
+\draw[arrow] (user) -- (start);
+\draw[arrow] (user) -- (answer);
+\draw[arrow] (user) -- (results);
+\draw[arrow] (user) -- (analytics);
+
+\draw[arrow] (admin) -- (manage);
+\draw[arrow] (admin) -- (add);
+
+\draw[arrow] (answer) -- (speech);
+\draw[arrow] (answer) -- (ai);
+
+\end{tikzpicture}
+\caption{Use Case Diagram}
+\label{fig:usecase}
+\end{figure}
+
+\subsection{Sequence Diagram - Interview Flow}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1cm,
+    actor/.style={rectangle, draw, thick, minimum width=1.5cm, minimum height=0.8cm, align=center},
+    arrow/.style={->, thick}
+]
+
+% Actors
+\node[actor] (user) {User};
+\node[actor, right=1.5cm of user] (frontend) {Frontend};
+\node[actor, right=1.5cm of frontend] (backend) {Backend};
+\node[actor, right=1.5cm of backend] (speech) {Speech\\API};
+\node[actor, right=1.5cm of speech] (ai) {AI API};
+\node[actor, right=1.5cm of ai] (db) {Database};
+
+% Lifelines
+\draw[dashed] (user.south) -- ++(0,-18);
+\draw[dashed] (frontend.south) -- ++(0,-18);
+\draw[dashed] (backend.south) -- ++(0,-18);
+\draw[dashed] (speech.south) -- ++(0,-18);
+\draw[dashed] (ai.south) -- ++(0,-18);
+\draw[dashed] (db.south) -- ++(0,-18);
+
+% Messages
+\draw[arrow] (0,-1) -- node[above, font=\tiny] {Start Interview} (1.5,-1);
+\draw[arrow] (1.5,-1.5) -- node[above, font=\tiny] {POST /interviews/create} (3,-1.5);
+\draw[arrow] (3,-2) -- node[above, font=\tiny] {Query Questions} (9,-2);
+\draw[arrow] (9,-2.5) -- node[above, font=\tiny] {Question Data} (3,-2.5);
+\draw[arrow] (3,-3) -- node[above, font=\tiny] {Session Created} (1.5,-3);
+\draw[arrow] (1.5,-3.5) -- node[above, font=\tiny] {Display Q1} (0,-3.5);
+
+\draw[arrow] (0,-4.5) -- node[above, font=\tiny] {Speak Answer} (1.5,-4.5);
+\draw[arrow] (1.5,-5) -- node[above, font=\tiny] {Audio Stream} (3,-5);
+\draw[arrow] (3,-5.5) -- node[above, font=\tiny] {Send Audio} (4.5,-5.5);
+\draw[arrow] (4.5,-6) -- node[above, font=\tiny] {Transcription} (3,-6);
+\draw[arrow] (3,-6.5) -- node[above, font=\tiny] {Show Text} (1.5,-6.5);
+\draw[arrow] (1.5,-7) -- node[above, font=\tiny] {Real-time} (0,-7);
+
+\draw[arrow] (0,-8) -- node[above, font=\tiny] {Submit Answer} (1.5,-8);
+\draw[arrow] (1.5,-8.5) -- node[above, font=\tiny] {POST /answer} (3,-8.5);
+\draw[arrow] (3,-9) -- node[above, font=\tiny] {Evaluate Answer} (6,-9);
+\draw[arrow] (6,-9.5) -- node[above, font=\tiny] {Score \& Feedback} (3,-9.5);
+\draw[arrow] (3,-10) -- node[above, font=\tiny] {Store Result} (9,-10);
+\draw[arrow] (3,-10.5) -- node[above, font=\tiny] {Feedback} (1.5,-10.5);
+\draw[arrow] (1.5,-11) -- node[above, font=\tiny] {Display Feedback} (0,-11);
+
+\node[font=\tiny] at (4.5,-12) {[Repeat for remaining questions]};
+
+\draw[arrow] (0,-13) -- node[above, font=\tiny] {Complete Interview} (1.5,-13);
+\draw[arrow] (1.5,-13.5) -- node[above, font=\tiny] {PUT /complete} (3,-13.5);
+\draw[arrow] (3,-14) -- node[above, font=\tiny] {Update Status} (9,-14);
+\draw[arrow] (3,-14.5) -- node[above, font=\tiny] {Results Page} (1.5,-14.5);
+\draw[arrow] (1.5,-15) -- node[above, font=\tiny] {Show Final Results} (0,-15);
+
+\end{tikzpicture}
+\caption{Sequence Diagram - Interview Flow}
+\label{fig:sequence}
+\end{figure}
+
+\subsection{Flowchart - AI Evaluation Process}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    process/.style={rectangle, draw, thick, minimum width=3.5cm, minimum height=1cm, align=center},
+    decision/.style={diamond, draw, thick, minimum width=2cm, minimum height=1cm, align=center, aspect=2},
+    terminal/.style={rectangle, rounded corners, draw, thick, minimum width=3.5cm, minimum height=1cm, align=center},
+    arrow/.style={->, thick}
+]
+
+% Start
+\node[terminal] (start) {Receive Answer\\Transcription};
+
+% Preprocess
+\node[process, below=of start] (preprocess) {Preprocess Text\\(Clean, Lower)};
+
+% Extract Keywords
+\node[process, below=of preprocess] (extract) {Extract\\Keywords};
+
+% Parallel Analysis
+\node[process, below left=1.5cm and 1cm of extract] (content) {Content\\Relevance\\(40\%)};
+\node[process, below=1.5cm of extract] (clarity) {Clarity\\Analysis\\(25\%)};
+\node[process, below right=1.5cm and 1cm of extract] (structure) {Structure\\Detection\\(20\%)};
+
+% Calculate Score
+\node[process, below=3cm of extract] (calculate) {Calculate\\Weighted Score};
+
+% Generate Feedback
+\node[process, below=of calculate] (feedback) {Generate Feedback\\- Strengths\\- Weaknesses\\- Suggestions};
+
+% Return Result
+\node[terminal, below=of feedback] (result) {Return Evaluation\\Result};
+
+% Arrows
+\draw[arrow] (start) -- (preprocess);
+\draw[arrow] (preprocess) -- (extract);
+\draw[arrow] (extract) -- (content);
+\draw[arrow] (extract) -- (clarity);
+\draw[arrow] (extract) -- (structure);
+\draw[arrow] (content) -- (calculate);
+\draw[arrow] (clarity) -- (calculate);
+\draw[arrow] (structure) -- (calculate);
+\draw[arrow] (calculate) -- (feedback);
+\draw[arrow] (feedback) -- (result);
+
+\end{tikzpicture}
+\caption{Flowchart - AI Evaluation Process}
+\label{fig:flowchart}
+\end{figure}
+
+\section{User Interface Design}
+
+\subsection{Design Principles}
+
+\begin{enumerate}
+    \item \textbf{Simplicity}
+    \begin{itemize}
+        \item Clean, uncluttered interface
+        \item Focus on essential elements
+        \item Minimal cognitive load
+    \end{itemize}
+    
+    \item \textbf{Consistency}
+    \begin{itemize}
+        \item Uniform color scheme and typography
+        \item Consistent button styles and interactions
+        \item Predictable navigation patterns
+    \end{itemize}
+    
+    \item \textbf{Responsiveness}
+    \begin{itemize}
+        \item Adapts to different screen sizes
+        \item Mobile-first approach
+        \item Touch-friendly on tablets/phones
+    \end{itemize}
+    
+    \item \textbf{Accessibility}
+    \begin{itemize}
+        \item High contrast for readability
+        \item Keyboard navigation support
+        \item Screen reader compatibility
+        \item Clear labels and instructions
+    \end{itemize}
+    
+    \item \textbf{Feedback}
+    \begin{itemize}
+        \item Visual feedback for user actions
+        \item Loading indicators for async operations
+        \item Clear error messages
+        \item Success confirmations
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Color Scheme}
+
+\textbf{Primary Colors:}
+\begin{itemize}
+    \item Primary Blue: \#1976d2 (buttons, links, headers)
+    \item Secondary Green: \#4caf50 (success messages, positive feedback)
+    \item Accent Orange: \#ff9800 (highlights, warnings)
+\end{itemize}
+
+\textbf{Neutral Colors:}
+\begin{itemize}
+    \item Background: \#f5f5f5 (light gray)
+    \item Surface: \#ffffff (white cards)
+    \item Text Primary: \#212121 (dark gray)
+    \item Text Secondary: \#757575 (medium gray)
+\end{itemize}
+
+\textbf{Status Colors:}
+\begin{itemize}
+    \item Success: \#4caf50 (green)
+    \item Error: \#f44336 (red)
+    \item Warning: \#ff9800 (orange)
+    \item Info: \#2196f3 (blue)
+\end{itemize}
+
+\subsection{Typography}
+\begin{itemize}
+    \item Headings: Roboto, Bold, 24-32px
+    \item Body Text: Roboto, Regular, 16px
+    \item Buttons: Roboto, Medium, 14px
+    \item Captions: Roboto, Regular, 12px
+\end{itemize}
+
+\subsection{Key Screen Designs}
+
+\subsubsection{Login Page}
+The login page provides a clean and simple interface for user authentication with options for traditional email/password login and Google OAuth integration.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (10,8);
+\node at (5,7) {\textbf{[Logo] Mock Interview AI}};
+\draw[thick] (2,3) rectangle (8,6);
+\node[align=left] at (5,5.5) {Email};
+\draw (2.5,5) rectangle (7.5,5.3);
+\node[align=left] at (5,4.5) {Password};
+\draw (2.5,4) rectangle (7.5,4.3);
+\node at (3,3.5) {$\square$ Remember me};
+\draw[fill=blue!30] (3.5,2.8) rectangle (6.5,3.2);
+\node at (5,3) {Login Button};
+\node at (5,2.3) {────── OR ──────};
+\draw[fill=red!20] (3,1.8) rectangle (7,2.1);
+\node at (5,1.95) {Sign in with Google};
+\node[font=\small] at (5,1.3) {Forgot Password? | Register};
+\end{tikzpicture}
+\caption{Login Page Mockup}
+\label{fig:login_page}
+\end{figure}
+
+\subsubsection{Dashboard}
+The dashboard provides an overview of user statistics, recent interviews, and performance trends.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (12,10);
+\node[align=left] at (2,9.5) {\textbf{[Logo] Mock Interview AI}};
+\node[align=right] at (10,9.5) {[Profile] [Logout]};
+\draw[thick] (0,9) -- (12,9);
+\node[align=left] at (2,8.5) {Welcome back, [User Name]!};
+
+% Stats cards
+\draw[thick] (1,7) rectangle (3.5,8);
+\node[font=\small] at (2.25,7.7) {Total Interviews};
+\node[font=\Large] at (2.25,7.3) {12};
+
+\draw[thick] (4.5,7) rectangle (7,8);
+\node[font=\small] at (5.75,7.7) {Average Score};
+\node[font=\Large] at (5.75,7.3) {78/100};
+
+\draw[thick] (8,7) rectangle (10.5,8);
+\node[font=\small] at (9.25,7.7) {Improvement};
+\node[font=\Large] at (9.25,7.3) {+15\%};
+
+% Start button
+\draw[fill=blue!30] (4,6) rectangle (8,6.5);
+\node at (6,6.25) {+ Start New Interview};
+
+% Recent interviews
+\node[align=left] at (1.5,5.5) {\textbf{Recent Interviews}};
+\draw[thick] (1,4) rectangle (11,5);
+\node[font=\small, align=left] at (6,4.7) {Software Engineer - Behavioral | 85/100 | 2 days};
+\node[font=\small, align=left] at (6,4.4) {Data Analyst - Technical | 72/100 | 5 days};
+
+% Performance chart
+\node[align=left] at (1.5,3.5) {\textbf{Performance Trends}};
+\draw[thick] (1,1) rectangle (11,3);
+\draw[blue, thick] (2,1.5) -- (3,1.8) -- (4,2.2) -- (5,2.1) -- (6,2.5) -- (7,2.7);
+\node[font=\small] at (6,1.5) {[Line Chart]};
+\end{tikzpicture}
+\caption{Dashboard Mockup}
+\label{fig:dashboard}
+\end{figure}
+
+\subsubsection{Interview Setup}
+The interview setup page allows users to configure their interview parameters including job role, type, difficulty, and duration.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (10,9);
+\node[align=left] at (1,8.5) {$\leftarrow$ Create New Interview};
+
+\node[align=left] at (1,7.8) {Job Role};
+\draw (1,7.2) rectangle (9,7.5);
+\node[align=left] at (2,7.35) {Software Engineer $\triangledown$};
+
+\node[align=left] at (1,6.8) {Interview Type};
+\node[align=left] at (2,6.4) {$\circ$ Behavioral \quad $\circ$ Technical \quad $\circ$ Situational};
+
+\node[align=left] at (1,5.8) {Difficulty Level};
+\node[align=left] at (2,5.4) {$\circ$ Beginner \quad $\bullet$ Intermediate \quad $\circ$ Advanced};
+
+\node[align=left] at (1,4.8) {Number of Questions};
+\draw[thick] (1,4.3) -- (9,4.3);
+\filldraw (5,4.3) circle (2pt);
+\node[font=\small] at (1,4) {5};
+\node[font=\small] at (9,4) {10};
+
+\node[align=left] at (1,3.5) {Duration (minutes)};
+\draw[thick] (1,3) -- (9,3);
+\filldraw (6,3) circle (2pt);
+\node[font=\small] at (1,2.7) {15};
+\node[font=\small] at (9,2.7) {30};
+
+\draw[thick] (2,1) rectangle (4,1.5);
+\node at (3,1.25) {Cancel};
+\draw[fill=blue!30] (6,1) rectangle (8,1.5);
+\node at (7,1.25) {Start Interview};
+\end{tikzpicture}
+\caption{Interview Setup Page Mockup}
+\label{fig:interview_setup}
+\end{figure}
+
+\subsubsection{Interview Session}
+The interview session page displays the current question, provides audio recording functionality, and shows real-time transcription.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (10,8);
+\node[align=left] at (1.5,7.5) {Question 3 of 5};
+\node at (7,7.5) {Time: 12:45};
+\node[align=right] at (9,7.5) {[End]};
+\draw[thick] (0,7) -- (10,7);
+
+\node[align=left] at (1,6.5) {\textbf{Question:}};
+\draw[thick] (1,5.5) rectangle (9,6.2);
+\node[font=\small, align=left] at (5,5.85) {Tell me about a time when you had to work};
+\node[font=\small, align=left] at (5,5.65) {under pressure to meet a tight deadline.};
+
+\node[align=left] at (1,5) {\textbf{Your Answer:}};
+\draw[thick] (1,2.5) rectangle (9,4.7);
+\node at (2,4.3) {$\bullet$ Recording...};
+\node[font=\small, align=left] at (5,3.8) {In my previous role as a software developer,};
+\node[font=\small, align=left] at (5,3.5) {we had a critical bug that needed to be fixed};
+\node[font=\small, align=left] at (5,3.2) {before the product launch...};
+
+\draw[fill=red!30] (2,1.5) rectangle (4,2);
+\node at (3,1.75) {$\bullet$ Stop Recording};
+\draw[fill=blue!30] (6,1.5) rectangle (8.5,2);
+\node at (7.25,1.75) {Submit Answer $\rightarrow$};
+
+\node[align=left] at (1,1) {Progress: };
+\draw[thick] (2.5,0.9) rectangle (9,1.1);
+\fill[blue!50] (2.5,0.9) rectangle (6.4,1.1);
+\node[font=\small] at (9.5,1) {60\%};
+\end{tikzpicture}
+\caption{Interview Session Page Mockup}
+\label{fig:interview_session}
+\end{figure}
+
+\subsubsection{Results Page}
+The results page displays comprehensive feedback including overall score, performance breakdown, question-wise analysis, and improvement suggestions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (11,10);
+\node[align=left] at (2,9.5) {\textbf{Interview Results - Software Engineer (Behavioral)}};
+
+\node[align=left] at (1,8.8) {Overall Score: 82/100};
+\draw[thick] (1,8.2) rectangle (10,8.5);
+\fill[green!50] (1,8.2) rectangle (8.2,8.5);
+\node at (9,8.35) {82\%};
+
+\node[align=left] at (1,7.7) {\textbf{Performance Breakdown:}};
+\draw[thick] (1,6.8) rectangle (3.5,7.4);
+\node[font=\small] at (2.25,7.2) {Content Relevance};
+\node at (2.25,6.95) {85/100};
+
+\draw[thick] (4,6.8) rectangle (6.5,7.4);
+\node[font=\small] at (5.25,7.2) {Clarity};
+\node at (5.25,6.95) {78/100};
+
+\draw[thick] (7,6.8) rectangle (9.5,7.4);
+\node[font=\small] at (8.25,7.2) {Structure};
+\node at (8.25,6.95) {80/100};
+
+\node[align=left] at (1,6.3) {\textbf{Question-wise Analysis:}};
+\draw[thick] (1,4.5) rectangle (10,6);
+\node[font=\small, align=left] at (5.5,5.7) {Q1: Tell me about yourself \quad\quad\quad\quad\quad | 88/100 \checkmark};
+\node[font=\small, align=left] at (5.5,5.4) {Q2: Describe a challenging project \quad\quad\quad | 75/100};
+\node[font=\small, align=left] at (5.5,5.1) {Q3: Working under pressure \quad\quad\quad\quad\quad | 82/100 \checkmark};
+\node[font=\small, align=left] at (5.5,4.8) {Q4: Conflict resolution \quad\quad\quad\quad\quad\quad\quad | 80/100 \checkmark};
+
+\node[align=left] at (1,4) {\textbf{Strengths:}};
+\node[font=\small, align=left] at (1.5,3.7) {$\checkmark$ Clear communication and structured answers};
+\node[font=\small, align=left] at (1.5,3.4) {$\checkmark$ Good use of STAR method};
+
+\node[align=left] at (1,2.9) {\textbf{Areas for Improvement:}};
+\node[font=\small, align=left] at (1.5,2.6) {$\bullet$ Provide more specific metrics};
+\node[font=\small, align=left] at (1.5,2.3) {$\bullet$ Reduce filler words};
+
+\draw[thick] (1,1) rectangle (4,1.5);
+\node[font=\small] at (2.5,1.25) {View Detailed Feedback};
+\draw[thick] (4.5,1) rectangle (7,1.5);
+\node[font=\small] at (5.75,1.25) {Download Report};
+\draw[fill=blue!30] (7.5,1) rectangle (10,1.5);
+\node[font=\small] at (8.75,1.25) {Dashboard};
+\end{tikzpicture}
+\caption{Results Page Mockup}
+\label{fig:results_page}
+\end{figure}
+
+\subsection{Navigation Structure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=1.5cm},
+    level 2/.style={sibling distance=2.5cm, level distance=1.5cm},
+    every node/.style={rectangle, draw, thick, minimum width=2.5cm, minimum height=0.8cm, align=center}
+]
+
+\node {Home\\(Dashboard)}
+    child {node {Start New\\Interview}
+        child {node {Interview\\Setup}}
+        child {node {Interview\\Session}}
+        child {node {Results\\Page}}
+    }
+    child {node {Interview\\History}
+        child {node {View Past\\Interviews}}
+        child {node {View\\Results}}
+    }
+    child {node {Analytics}
+        child {node {Performance\\Trends}}
+        child {node {Skill\\Assessment}}
+    }
+    child {node {Profile}
+        child {node {Edit\\Profile}}
+        child {node {Change\\Password}}
+    };
+
+\end{tikzpicture}
+\caption{Navigation Structure}
+\label{fig:navigation}
+\end{figure}
+
+\subsection{Responsive Design Breakpoints}
+\begin{itemize}
+    \item \textbf{Desktop:} 1200px and above (full layout)
+    \item \textbf{Tablet:} 768px - 1199px (adjusted columns)
+    \item \textbf{Mobile:} 320px - 767px (stacked layout)
+\end{itemize}
+
+\section{Database Design}
+
+\subsection{Database Selection Rationale}
+MongoDB (NoSQL) was chosen because:
+\begin{itemize}
+    \item \textbf{Flexible Schema:} Interview data structure may evolve; NoSQL allows easy modifications
+    \item \textbf{Document-Based:} Natural fit for storing complex interview objects with nested data
+    \item \textbf{Scalability:} Horizontal scaling for growing user base
+    \item \textbf{JSON Format:} Seamless integration with JavaScript/React frontend
+    \item \textbf{Performance:} Fast read/write operations for real-time applications
+\end{itemize}
+
+\subsection{Collection Schemas}
+
+\subsubsection{Users Collection}
+\begin{verbatim}
+{
+  _id: ObjectId("507f1f77bcf86cd799439011"),
+  email: "user@example.com",
+  password: "$2b$10$hashed_password_here",
+  name: "John Doe",
+  googleId: "google_oauth_id_123456",
+  role: "user",
+  careerGoals: "Seeking software engineering position",
+  targetRoles: ["Software Engineer", "Full Stack Developer"],
+  createdAt: ISODate("2024-01-15T10:30:00Z"),
+  updatedAt: ISODate("2024-01-15T10:30:00Z")
+}
+\end{verbatim}
+
+\textbf{Indexes:}
+\begin{itemize}
+    \item email: Unique index for fast login lookup
+    \item googleId: Unique sparse index for OAuth users
+    \item createdAt: Index for sorting users by registration date
+\end{itemize}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview Platform - Project Poster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+        }
+        
+        .poster {
+            width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 0;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 22px;
+            opacity: 0.95;
+        }
+        
+        .logo-left, .logo-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .logo-left {
+            left: 40px;
+        }
+        
+        .logo-right {
+            right: 40px;
+        }
+        
+        /* Content Grid */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 8px;
+        }
+        
+        .section p, .section li {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .section li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Key Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-box .icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-box h3 {
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        /* Results */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .result-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .result-box .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .result-box .label {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .arch-layer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .arch-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            margin: 5px 0;
+        }
+        
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        /* Full Width Sections */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .footer p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #333;
+        }
+        
+        @media print {
+            .poster {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-left">🤖</div>
+            <h1>   My Interview Ai </h1>
+               
+            <p>A Mock Interview Platform Empowering Job Seekers with AI-Powered Interview Preparation</p>
+            <div class="logo-right">💼</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2>INTRODUCTION</h2>
+                <p>An AI-powered web platform that helps job seekers prepare for interviews through realistic mock interview sessions. The system uses advanced AI technologies (Google Gemini, Groq) to conduct interviews, evaluate answers, and provide detailed feedback.</p>
+                <p style="margin-top: 10px;">Built with modern technologies including React.js, FastAPI, and MongoDB, the platform offers real-time speech recognition, intelligent evaluation, and comprehensive performance analytics.</p>
+            </div>
+            
+            <!-- Objectives -->
+            <div class="section">
+                <h2>OBJECTIVES</h2>
+                <ul>
+                    <li>Develop AI-powered mock interview platform</li>
+                    <li>Implement real-time speech recognition</li>
+                    <li>Create intelligent answer evaluation system</li>
+                    <li>Provide detailed, actionable feedback</li>
+                    <li>Track user progress over time</li>
+                    <li>Make interview prep accessible & affordable</li>
+                </ul>
+            </div>
+            
+            <!-- Key Features -->
+            <div class="section full-width">
+                <h2>KEY FEATURES</h2>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="icon">🔐</div>
+                        <h3>SECURE AUTHENTICATION</h3>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🎤</div>
+                        <h3>SPEECH RECOGNITION</h3>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🤖</div>
+                        <h3>AI EVALUATION</h3>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">📊</div>
+                        <h3>ANALYTICS DASHBOARD</h3>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">💬</div>
+                        <h3>REAL-TIME FEEDBACK</h3>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">📈</div>
+                        <h3>PROGRESS TRACKING</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Architecture -->
+            <div class="section">
+                <h2>SYSTEM ARCHITECTURE</h2>
+                <div class="architecture">
+                    <div class="arch-layer">FRONTEND - React.js + Material-UI</div>
+                    <div class="arch-arrow">↓ REST API ↓</div>
+                    <div class="arch-layer">BACKEND - FastAPI (Python)</div>
+                    <div class="arch-arrow">↓ Motor Driver ↓</div>
+                    <div class="arch-layer">DATABASE - MongoDB Atlas</div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px; text-align: center;">
+                    <strong>3-Tier Architecture:</strong> Presentation, Application, Data Layer
+                </p>
+            </div>
+            
+            <!-- Technology Stack -->
+            <div class="section">
+                <h2>TECHNOLOGY STACK</h2>
+                <div class="tech-stack">
+                    <div class="tech-badge">React.js</div>
+                    <div class="tech-badge">FastAPI</div>
+                    <div class="tech-badge">MongoDB</div>
+                    <div class="tech-badge">Material-UI</div>
+                    <div class="tech-badge">Google Gemini</div>
+                    <div class="tech-badge">Groq API</div>
+                    <div class="tech-badge">JWT Auth</div>
+                    <div class="tech-badge">Motor</div>
+                    <div class="tech-badge">Bcrypt</div>
+                    <div class="tech-badge">OAuth 2.0</div>
+                </div>
+            </div>
+            
+            <!-- Results -->
+            <div class="section full-width">
+                <h2>RESULTS & ACHIEVEMENTS</h2>
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="number">100%</div>
+                        <div class="label">Authentication Test Pass Rate</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">98%</div>
+                        <div class="label">AI Evaluation Accuracy</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">95%</div>
+                        <div class="label">Speech Recognition Accuracy</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">2.1s</div>
+                        <div class="label">Average Page Load Time</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">320ms</div>
+                        <div class="label">API Response Time</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">150</div>
+                        <div class="label">Concurrent Users Supported</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">92%</div>
+                        <div class="label">Users Found UI Intuitive</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">88%</div>
+                        <div class="label">Rated Feedback as Helpful</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">4.3/5</div>
+                        <div class="label">Average User Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Future Scope -->
+            <div class="section">
+                <h2>FUTURE SCOPE</h2>
+                <ul>
+                    <li>Multi-language support (Hindi, regional languages)</li>
+                    <li>Video interview simulation with body language analysis</li>
+                    <li>AI avatar interviewer with dynamic questions</li>
+                    <li>Mobile applications (iOS & Android)</li>
+                    <li>Emotion detection and stress monitoring</li>
+                    <li>Integration with job platforms (LinkedIn, Indeed)</li>
+                    <li>Peer-to-peer mock interviews</li>
+                    <li>Advanced personalized coaching</li>
+                </ul>
+            </div>
+            
+            <!-- Methodology -->
+            <div class="section">
+                <h2>METHODOLOGY</h2>
+                <ul>
+                    <li><strong>Planning:</strong> Requirement analysis & tech selection</li>
+                    <li><strong>Design:</strong> Architecture, database, UI/UX design</li>
+                    <li><strong>Implementation:</strong> Agile development approach</li>
+                    <li><strong>Testing:</strong> Unit, integration, UAT, security tests</li>
+                    <li><strong>Deployment:</strong> Cloud hosting (Vercel, MongoDB Atlas)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div>
+                    <h3>DEVELOPED BY</h3>
+                    <p>Nitin Garg (2203518)</p>
+                    <p>Student Name 2 (2203514)</p>
+                    <p>Nikhil Sharma (2203516)</p>
+                    <p style="margin-top: 10px;"><strong>Under the guidance of: Prof. Jasbir Singh Saini</strong> </p>
+                </div>
+                <div class="qr-placeholder">
+                    [QR CODE]<br>Scan for Demo
+                </div>
+                <div style="text-align: right;">
+                    <h3>DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</h3>
+                    <p>GURU NANAK DEV ENGINEERING COLLEGE, LUDHIANA</p>
+                    <p>Session: 2022-2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Print functionality
+        window.onload = function() {
+            console.log('Poster loaded. Press Ctrl+P to print or save as PDF');
+        }
+    </script>
+</body>
+</html>

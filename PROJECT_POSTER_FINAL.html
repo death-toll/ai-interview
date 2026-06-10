@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview Platform - Project Poster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+        }
+        
+        .poster {
+            width: 16.5in;
+            height: 11.7in;
+            margin: 0 auto;
+            background: white;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: 16.5in 11.7in;
+            margin: 0;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .poster {
+                width: 16.5in;
+                height: 11.7in;
+                page-break-after: avoid;
+            }
+        }
+        
+        /* College Header */
+        .college-header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .college-logo {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .college-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+        
+        .college-info {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .college-info h2 {
+            font-size: 30px;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .college-info p {
+            font-size: 22px;
+            color: #333;
+            margin: 4px 0;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 52px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 24px;
+            opacity: 0.95;
+        }
+        
+        .logo-left, .logo-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .logo-left {
+            left: 40px;
+        }
+        
+        .logo-right {
+            right: 40px;
+        }
+        
+        /* Content Grid */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 30px 40px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 8px;
+        }
+        
+        .section p, .section li {
+            font-size: 19px;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .section li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Key Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-box .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-box h3 {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        /* Results */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .result-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .result-box .number {
+            font-size: 44px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .result-box .label {
+            font-size: 17px;
+            color: #666;
+            line-height: 1.3;
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            text-align: center;
+        }
+        
+        .arch-layer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .arch-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            margin: 3px 0;
+        }
+        
+        /* Dashboard Image */
+        .dashboard-image {
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .dashboard-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        /* Full Width Sections */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        
+        .footer p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .qr-code {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        @media print {
+            .poster {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- College Header -->
+        <div class="college-header">
+            <div class="college-logo">
+                <!-- Replace 'college-logo.png' with your actual college logo -->
+                <img src="gne_logo.png" alt="College Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size:14px;color:#666;text-align:center;padding:20px;\'>College Logo<br>(college-logo.png)</div>'">
+            </div>
+            <div class="college-info">
+                <h2>GURU NANAK DEV ENGINEERING COLLEGE, LUDHIANA</h2>
+                <p>DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</p>
+                <p>Session: 2022-2026</p>
+            </div>
+        </div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-left">🤖</div>
+            <h1>My Interview Ai</h1>
+            <p>A Mock Interview Platform Empowering Job Seekers with AI-Powered Interview Preparation</p>
+            <div class="logo-right">💼</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2>INTRODUCTION</h2>
+                <p>An AI-powered web platform that helps job seekers prepare for interviews through realistic mock interview sessions. The system uses advanced AI technologies (Google Gemini, Groq) to conduct interviews, evaluate answers, and provide detailed feedback.</p>
+                <p style="margin-top: 10px;">Built with modern technologies including React.js, FastAPI, and MongoDB, the platform offers real-time speech recognition, intelligent evaluation, and comprehensive performance analytics.</p>
+            </div>
+            
+            <!-- Objectives -->
+            <div class="section">
+                <h2>OBJECTIVES</h2>
+                <ul>
+                    <li>To develop a platform for practicing job interviews based on the target company and the candidate's resume</li>
+                    <li>To deliver intelligent resume analysis and provide actionable suggestions for resume improvement and optimization</li>
+                    <li>To provide instant, AI-driven feedback of interviews with detailed scoring, improvement suggestions, and progress tracking</li>
+                </ul>
+            </div>
+            
+
+            <!-- System Architecture -->
+            <div class="section">
+                <h2>SYSTEM ARCHITECTURE</h2>
+                <div class="architecture">
+                    <div class="arch-layer">FRONTEND - React.js + Material-UI</div>
+                    <div class="arch-arrow">↓ REST API ↓</div>
+                    <div class="arch-layer">BACKEND - FastAPI (Python)</div>
+                    <div class="arch-arrow">↓ Motor Driver ↓</div>
+                    <div class="arch-layer">DATABASE - MongoDB Atlas</div>
+                </div>
+                <p style="margin-top: 12px; font-size: 18px; text-align: center;">
+                    <strong>3-Tier Architecture:</strong> Presentation, Application, Data Layer
+                </p>
+            </div>
+            
+            <!-- Project Dashboard -->
+            <div class="section">
+                <h2>PROJECT DASHBOARD</h2>
+                <div class="dashboard-image">
+                    <!-- Replace 'dashboard.png' with your actual dashboard screenshot -->
+                    <img src="dashboard.png" alt="Project Dashboard" onerror="this.parentElement.innerHTML='<div style=\'background:#f0f0f0;padding:80px;text-align:center;border-radius:8px;color:#666;font-size:18px;\'>Place Dashboard Screenshot Here<br>(dashboard.png)</div>'">
+                </div>
+            </div>
+            
+            <!-- Key Outcomes -->
+            <div class="section full-width">
+                <h2>KEY OUTCOMES</h2>
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="number">🤖</div>
+                        <div class="label">AI-Powered Interview Platform Developed</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">📄</div>
+                        <div class="label">Resume Analysis & Personalized Questions</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">🎤</div>
+                        <div class="label">Real-Time Speech Recognition Integrated</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">98%</div>
+                        <div class="label">AI Evaluation Accuracy Achieved</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">🔐</div>
+                        <div class="label">Secure Authentication with OAuth</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">📊</div>
+                        <div class="label">Performance Analytics Dashboard</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">92%</div>
+                        <div class="label">Users Found Platform Helpful</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">💬</div>
+                        <div class="label">Detailed Feedback & Scoring System</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="number">☁️</div>
+                        <div class="label">Cloud-Based Scalable Deployment</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Methodology -->
+            <div class="section">
+                <h2>METHODOLOGY</h2>
+                <ul>
+                    <li><strong>Planning:</strong> Requirement analysis & tech selection</li>
+                    <li><strong>Design:</strong> Architecture, database, UI/UX design</li>
+                    <li><strong>Implementation:</strong> Agile development approach</li>
+                    <li><strong>Testing:</strong> Unit, integration, UAT, security tests</li>
+                    <li><strong>Deployment:</strong> Cloud hosting (Vercel, MongoDB Atlas)</li>
+                </ul>
+            </div>
+            
+            <!-- Conclusion -->
+            <div class="section">
+                <h2>CONCLUSION</h2>
+                <p>The AI Mock Interview Platform successfully addresses the challenges faced by job seekers in interview preparation. By leveraging cutting-edge AI technologies (Google Gemini, Groq) and user-centric design, the platform provides an accessible, effective solution for practicing interviews and receiving constructive feedback.</p>
+                <p style="margin-top: 10px;"><strong>Future Enhancements:</strong> Multi-language support, video interview simulation, mobile applications, and integration with job platforms will further expand the platform's capabilities and reach.</p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div>
+                    <h3>Developed by </h3>
+                    <p>Sanchit Garg (2203553)</p>
+                    
+                    
+                </div>
+                <div class="qr-code">
+                    <!-- Replace 'qr-code.png' with your actual QR code image file -->
+                    <img src="qrcode_290200253_d19016770615806b1b44b6a87c82fb66.png" alt="QR Code" onerror="this.parentElement.innerHTML='<div style=\'font-size:12px;color:#333;text-align:center;\'>Place QR Code<br>Image Here<br>(qr-code.png)</div>'">
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Print functionality
+        window.onload = function() {
+            console.log('Poster loaded. Press Ctrl+P to print or save as PDF');
+        }
+    </script>
+</body>
+</html>

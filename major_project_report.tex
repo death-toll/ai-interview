@@ -1,0 +1,89 @@
+% AI Mock Interview Platform - Major Project Report
+% GNDEC Ludhiana - Computer Science and Engineering
+% Session: 2024-2025
+
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{newtxtext,newtxmath}
+\usepackage{lipsum}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+
+% Page geometry as per specifications
+\geometry{a4paper,left=3.5cm,right=1.25cm,top=2.5cm,bottom=1.25cm}
+\doublespacing
+
+% Header and footer settings
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\raisebox{0.9cm}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{1.2cm}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\raisebox{0.7cm}{\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\begin{document}
+
+% Title Page
+\input{chapters/titlepage}
+
+% Roman numbering for preliminary pages
+\pagenumbering{roman}
+\setlength{\footskip}{1.5cm}
+
+% Abstract
+\input{chapters/abstract}
+
+% Acknowledgement
+\input{chapters/acknowledgement}
+
+
+% List of Figures
+\input{chapters/list_of_figures}
+
+% List of Tables
+\input{chapters/list_of_tables}
+
+% Table of Contents
+\input{chapters/table_of_contents}
+
+% Arabic numbering for main content
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Main Chapters
+\input{chapters/chapter1_introduction}
+\input{chapters/chapter2_requirement_analysis}
+\input{chapters/chapter3_system_design}
+\input{chapters/chapter4_implementation}
+\input{chapters/chapter5_results}
+\input{chapters/chapter6_conclusion}
+
+% References
+\input{chapters/references}
+
+% Appendix (if any)
+% \input{chapters/appendix}
+
+% Specifications
+\input{chapters/specifications}
+
+\end{document}

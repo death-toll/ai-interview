@@ -1,0 +1,127 @@
+\chapter{REQUIREMENT ANALYSIS}
+
+\section{Functional Requirements}
+
+\subsection{User Management}
+\begin{itemize}
+    \item User registration with email verification
+    \item Secure login with password hashing
+    \item Google OAuth integration
+    \item Password reset functionality
+    \item User profile management
+\end{itemize}
+
+\subsection{Interview Management}
+\begin{itemize}
+    \item Create customized interview sessions
+    \item Select job role, type, and difficulty level
+    \item Real-time speech recording and transcription
+    \item Submit answers for AI evaluation
+    \item View interview history
+\end{itemize}
+
+\subsection{AI Evaluation}
+\begin{itemize}
+    \item Speech-to-text conversion
+    \item Natural language processing for answer analysis
+    \item Automated scoring based on multiple criteria
+    \item Generate detailed feedback and suggestions
+\end{itemize}
+
+\subsection{Analytics and Reporting}
+\begin{itemize}
+    \item Performance tracking over time
+    \item Skill-wise assessment
+    \item Comparison with benchmarks
+    \item Downloadable reports
+\end{itemize}
+
+\section{Non-Functional Requirements}
+
+\subsection{Performance}
+\begin{itemize}
+    \item Page load time under 3 seconds
+    \item Real-time transcription with minimal latency
+    \item Support for concurrent users
+\end{itemize}
+
+\subsection{Security}
+\begin{itemize}
+    \item Encrypted password storage
+    \item JWT-based authentication
+    \item HTTPS for all communications
+    \item User data isolation
+    \item Input validation and sanitization
+\end{itemize}
+
+\subsection{Usability}
+\begin{itemize}
+    \item Intuitive user interface
+    \item Responsive design for all devices
+    \item Clear error messages and feedback
+    \item Accessibility compliance
+\end{itemize}
+
+\subsection{Reliability}
+\begin{itemize}
+    \item 99\% uptime availability
+    \item Automatic error handling
+    \item Data backup and recovery
+\end{itemize}
+
+\subsection{Scalability}
+\begin{itemize}
+    \item Horizontal scaling capability
+    \item Cloud-based infrastructure
+    \item Efficient database indexing
+\end{itemize}
+
+\section{Hardware and Software Requirements}
+
+\subsection{Hardware Requirements}
+\textbf{Development Environment:}
+\begin{itemize}
+    \item Processor: Intel Core i5 or equivalent
+    \item RAM: 8GB minimum
+    \item Storage: 256GB SSD
+    \item Microphone for testing speech features
+\end{itemize}
+
+\textbf{Production Server:}
+\begin{itemize}
+    \item Cloud hosting (AWS, Google Cloud, or similar)
+    \item 2 vCPUs minimum
+    \item 4GB RAM minimum
+    \item 50GB storage
+\end{itemize}
+
+\subsection{Software Requirements}
+\textbf{Frontend:}
+\begin{itemize}
+    \item React.js 18.x
+    \item Material-UI 5.x
+    \item Axios for API calls
+    \item Modern web browser (Chrome, Firefox, Safari)
+\end{itemize}
+
+\textbf{Backend:}
+\begin{itemize}
+    \item Python 3.9+
+    \item FastAPI 0.100+
+    \item MongoDB 5.x
+    \item Motor (async MongoDB driver)
+\end{itemize}
+
+\textbf{External Services:}
+\begin{itemize}
+    \item Google Gemini API
+    \item Groq API
+    \item Brevo Email Service
+\end{itemize}
+
+\textbf{Development Tools:}
+\begin{itemize}
+    \item Visual Studio Code
+    \item Git for version control
+    \item Postman for API testing
+\end{itemize}
